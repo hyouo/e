@@ -1,0 +1,39 @@
+---
+import type { GraphEdge } from "@e/schema";
+import { edgeNotes } from "../../lib/atlas";
+import Article from "../../components/Article.astro";
+import References from "../../components/References.astro";
+import { catalog, nodes } from "../../lib/catalog";
+import { certaintyLabels, familyLabels, modeLabels, statusLabels, symbol } from "../../lib/text";
+
+export function getStaticPaths() {
+  return catalog.edges.map(edge => ({ params: { id: edge.id }, props: { edge } }));
+}
+interface Props { edge: GraphEdge; }
+const { edge } = Astro.props;
+const from = nodes.get(edge.from)!;
+const to = nodes.get(edge.to)!;
+const sign = symbol(edge);
+const title = {zh:[from.title.zh,sign,to.title.zh].join(" "),en:[from.title.en,sign,to.title.en].join(" ")};
+---
+<Article kind="edge" title={title} description={edgeNotes(edge.body)[0].zh} id={edge.id} body={edge.body}>
+    <Fragment slot="category">
+      <span class="zh">{modeLabels[edge.relation_mode].zh}</span>
+      <span class="en">{modeLabels[edge.relation_mode].en}</span>
+    </Fragment>
+    <Fragment slot="title">
+      <a href={from.url}><span class="zh">{from.title.zh}</span><span class="en">{from.title.en}</span></a>
+      <span class="edge-arrow">{sign}</span>
+      <a href={to.url}><span class="zh">{to.title.zh}</span><span class="en">{to.title.en}</span></a>
+    </Fragment>
+    <Fragment slot="metadata">
+    {(["zh","en"] as const).map(lang => <div class:list={["meta",lang]}>
+      <span>{statusLabels[edge.status.content][lang]}</span>
+      <span>{lang === "zh" ? "置信度" : "Confidence"} · {certaintyLabels[edge.certainty][lang]}</span>
+      {edge.relation_family.map(f => <span>{familyLabels[f][lang]}</span>)}
+    </div>)}
+    </Fragment>
+    {edge.tags.includes("evidence-locator-pending") &&
+      <p slot="preface" class="notice"><span class="zh">直接影响仍待查证。现有引文缺少支持该论断的原文位置。</span><span class="en">The claim of direct influence lacks a located source.</span></p>}
+    <References refs={edge.source_refs}/>
+</Article>

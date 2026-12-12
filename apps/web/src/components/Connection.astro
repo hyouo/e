@@ -1,0 +1,14 @@
+---
+import type { GraphEdge } from "@e/schema";
+import { nodes } from "../lib/catalog";
+import { modeLabels, symbol } from "../lib/text";
+interface Props { edge: GraphEdge; }
+const { edge } = Astro.props;
+const from = nodes.get(edge.from)!;
+const to = nodes.get(edge.to)!;
+---
+<a class="connection" href={edge.url}>
+  <small><span class="zh">{modeLabels[edge.relation_mode].zh}</span><span class="en">{modeLabels[edge.relation_mode].en}</span></small>
+  <span class="zh">{from.title.zh} {symbol(edge)} {to.title.zh}</span>
+  <span class="en">{from.title.en} {symbol(edge)} {to.title.en}</span>
+</a>

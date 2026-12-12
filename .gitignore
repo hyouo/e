@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.pagefind/
+.codex-devserver*.log
+.codex-preview*.log
+output/
+apps/web/src/data/graph.json
+apps/web/src/data/build-report.json

@@ -1,0 +1,25 @@
+---
+id: edge.earth.contemporary.satellite-meteorology__earth.modern.seafloor-spreading-paleomagnetism
+from: earth.contemporary.satellite-meteorology
+to: earth.modern.seafloor-spreading-paleomagnetism
+direction: forward
+period_relation: near
+relation_family:
+  - problem_continuation
+relation_mode: indirect_tradition
+certainty: medium
+phase: 1
+status:
+  content: draft
+  graph: hidden
+language_status:
+  zh: draft
+  en: draft
+source_refs:
+  - source.cambridge.modern-biological-earth-sciences
+  - source.wikipedia.science-history-timelines
+tags:
+  - historical-backbone
+---
+
+卫星气象观测到海底扩张与古地磁条带延续了同一学科问题链中的方法、表征或技术约束。 Satellite Meteorology to Seafloor Spreading and Paleomagnetic Stripes continues methods, representations, or technical constraints within the same disciplinary problem chain.

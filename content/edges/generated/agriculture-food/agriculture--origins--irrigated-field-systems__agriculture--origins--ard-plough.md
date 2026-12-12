@@ -1,0 +1,25 @@
+---
+id: edge.agriculture.origins.irrigated-field-systems__agriculture.origins.ard-plough
+from: agriculture.origins.irrigated-field-systems
+to: agriculture.origins.ard-plough
+direction: forward
+period_relation: long_range
+relation_family:
+  - problem_continuation
+relation_mode: indirect_tradition
+certainty: medium
+phase: 1
+status:
+  content: draft
+  graph: hidden
+language_status:
+  zh: draft
+  en: draft
+source_refs:
+  - source.mazoyer-roudart.world-agriculture
+  - source.wikipedia.science-history-timelines
+tags:
+  - historical-backbone
+---
+
+灌溉农田体系到早期犁耕延续了同一学科问题链中的方法、表征或技术约束。 Irrigated Field Systems to The Early Ard Plough continues methods, representations, or technical constraints within the same disciplinary problem chain.

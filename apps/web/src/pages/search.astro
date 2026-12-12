@@ -1,0 +1,8 @@
+---
+import Layout from "../components/Layout.astro";
+import AtlasApp from "../components/AtlasApp";
+---
+<Layout title="条目索引" section="search">
+  <link slot="head" rel="preload" href="/atlas.json" as="fetch" crossorigin="anonymous"/>
+  <AtlasApp page="search" client:only="react"/>
+</Layout>

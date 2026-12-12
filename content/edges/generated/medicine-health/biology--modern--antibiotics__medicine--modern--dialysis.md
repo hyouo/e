@@ -1,0 +1,25 @@
+---
+id: edge.biology.modern.antibiotics__medicine.modern.dialysis
+from: biology.modern.antibiotics
+to: medicine.modern.dialysis
+direction: forward
+period_relation: near
+relation_family:
+  - problem_continuation
+relation_mode: indirect_tradition
+certainty: medium
+phase: 1
+status:
+  content: draft
+  graph: hidden
+language_status:
+  zh: draft
+  en: draft
+source_refs:
+  - source.porter.cambridge-history-medicine
+  - source.wikipedia.science-history-timelines
+tags:
+  - historical-backbone
+---
+
+青霉素与抗生素治疗到人工肾透析延续了同一学科问题链中的方法、表征或技术约束。 Penicillin and Antibiotic Therapy to Artificial-Kidney Dialysis continues methods, representations, or technical constraints within the same disciplinary problem chain.

@@ -1,0 +1,15 @@
+---
+import Layout from "../components/Layout.astro";
+import AtlasApp from "../components/AtlasApp";
+import "../styles/atlas.css";
+---
+<Layout title="人类科技史 · 全景图谱" section="graph">
+  <link slot="head" rel="preload" href="/atlas.json" as="fetch" crossorigin="anonymous"/>
+  <link slot="head" rel="preload" href="/panorama.webp" as="image" media="(min-height: 641px)" />
+  <AtlasApp page="graph" client:only="react">
+    <main slot="fallback" class="loading" role="status">
+      <span class="zh">正在载入图谱…</span><span class="en">Loading atlas…</span>
+      <noscript>请启用 JavaScript，或<a href="/nodes/math.ancient.euclid-elements/">阅读《几何原本》条目</a>。</noscript>
+    </main>
+  </AtlasApp>
+</Layout>

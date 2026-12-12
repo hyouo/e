@@ -1,0 +1,14 @@
+---
+import { markdownToHtml } from "satteri";
+import type { readingSections } from "../lib/reading";
+interface Props { sections: ReturnType<typeof readingSections> }
+const { sections } = Astro.props;
+const render = (text: string) => markdownToHtml(text).html;
+---
+{sections.map(({id,heading,raw,pair}) => <section class="prose">
+  {heading && <h2 id={id}><span class="zh">{heading.zh}</span><span class="en">{heading.en}</span></h2>}
+  {pair ? <div class="parallel">
+    <div lang="zh" set:html={render(pair.zh)} />
+    <div lang="en" set:html={render(pair.en)} />
+  </div> : <div set:html={render(raw)} />}
+</section>)}

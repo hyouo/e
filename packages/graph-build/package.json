@@ -1,0 +1,23 @@
+{
+  "name": "@e/graph-build",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validate": "tsx src/buildGraphJson.ts --validate",
+    "build:graph": "tsx src/buildGraphJson.ts",
+    "crawl:wikipedia": "tsx src/crawlWikipedia.ts",
+    "sync:wikipedia": "tsx src/syncWikipedia.ts",
+    "self-check": "tsx src/selfCheck.ts"
+  },
+  "dependencies": {
+    "@e/schema": "workspace:*",
+    "gray-matter": "^4.0.3",
+    "remark-parse": "^11.0.0",
+    "unified": "^11.0.5"
+  },
+  "devDependencies": {
+    "tsx": "^4.20.0",
+    "typescript": "^5.0.0"
+  }
+}

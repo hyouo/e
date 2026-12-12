@@ -1,0 +1,23 @@
+{
+  "name": "e",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.7.0",
+  "scripts": {
+    "validate": "pnpm --filter @e/graph-build validate",
+    "build:graph": "pnpm --filter @e/graph-build build:graph",
+    "crawl:wikipedia": "pnpm --filter @e/graph-build crawl:wikipedia",
+    "sync:wikipedia": "pnpm --filter @e/graph-build sync:wikipedia",
+    "dev": "pnpm build:graph && pnpm --filter @e/web dev",
+    "build": "pnpm build:graph && pnpm --filter @e/web build",
+    "preview": "pnpm --filter @e/web preview",
+    "test": "pnpm build:graph && pnpm --filter @e/graph-build self-check && tsx apps/web/src/lib/relations.self-check.ts && tsx apps/web/src/lib/atlas.self-check.ts",
+    "check:types": "tsc --noEmit -p tsconfig.base.json && tsc --noEmit -p apps/web/tsconfig.json",
+    "check": "pnpm test && pnpm check:types && pnpm --filter @e/web build"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.23.0",
+    "typescript": "^5.9.3"
+  }
+}

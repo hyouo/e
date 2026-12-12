@@ -1,0 +1,27 @@
+---
+import "../styles/global.css";
+import SiteHeader from "./SiteHeader.astro";
+interface Props { title: string; section?: string; description?: string; }
+const { title, section, description = "沿着历史中的问题、方法和证据，探索人类科技的演变。" } = Astro.props;
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f8f7f2" />
+    <title>{title} · e</title>
+    <link rel="icon" href="/e.svg" />
+    <script is:inline>
+      const language = new URLSearchParams(location.search).get("lang");
+      if (language === "zh" || language === "en") localStorage.setItem("lang", language);
+      if (localStorage.getItem("lang") === "en") document.documentElement.lang = "en";
+    </script>
+    <slot name="head" />
+  </head>
+  <body>
+    <SiteHeader section={section} />
+    <slot />
+  </body>
+</html>

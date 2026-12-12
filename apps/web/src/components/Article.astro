@@ -1,0 +1,86 @@
+---
+import Layout from "./Layout.astro";
+import Prose from "./Prose.astro";
+import { readingSections } from "../lib/reading";
+import type { Text } from "../lib/text";
+import "../styles/reading.css";
+interface Props {
+  id: string;
+  title: Text;
+  summary?: Text;
+  description?: string;
+  body: string;
+  kind: "node" | "edge" | "source";
+  connected?: boolean;
+}
+const { id, kind, title, body, summary, connected } = Astro.props;
+const source = kind === "source";
+const back = source ? "/sources/" : "/graph/?" + kind + "=" + id;
+const sections = readingSections(body);
+const toc = sections.flatMap(s => s.heading ? [{id:s.id,...s.heading}] : []);
+if (connected) toc.push({id:"links",zh:"相关问题与方法",en:"Connections"});
+toc.push(source ? {id:"citations",zh:"引用此资料",en:"Cited by"} : {id:"references",zh:"引文与出处",en:"References"});
+const bilingual = summary || sections.some(s=>s.pair);
+---
+<Layout title={title.zh} description={Astro.props.description ?? summary?.zh} section={source?"sources":"search"}>
+  <main class="reading" id="start">
+    <aside class="contents">
+      <a class="back" href={back}>← <span class="zh">{source?"返回文献":"图谱定位"}</span><span class="en">{source?"All sources":"View in atlas"}</span></a>
+      <nav aria-label="章节 / Contents">
+        {toc.map(item=><a href={"#"+item.id}><span class="zh">{item.zh}</span><span class="en">{item.en}</span></a>)}
+      </nav>
+      {bilingual && <label><input type="checkbox" id="bilingual"/><span class="zh">中英对照</span><span class="en">Bilingual</span></label>}
+      <button id="copy-link" hidden>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 14l4-4M8 11l-3 3a4 4 0 0 0 6 6l4-4m-6-8 4-4a4.25 4.25 0 0 1 6 6l-3 3"/></svg>
+        <span aria-live="polite"></span>
+      </button>
+    </aside>
+    <article>
+      <header>
+        <div class="eyebrow"><slot name="category" /></div>
+        <h1><slot name="title"><span class="zh">{title.zh}</span><span class="en">{title.en}</span></slot></h1>
+        {title.zh!==title.en && <p class="subtitle"><span class="zh">{title.en}</span><span class="en">{title.zh}</span></p>}
+        <slot name="metadata" />
+      </header>
+      {summary && <div class="lead parallel"><p lang="zh">{summary.zh}</p><p lang="en">{summary.en}</p></div>}
+      <slot name="preface" />
+      <Prose sections={sections} />
+      <slot />
+      <footer><code>{id}</code><a href="#start"><span class="zh">回到开头</span><span class="en">Top</span> ↑</a></footer>
+    </article>
+  </main>
+</Layout>
+<script>
+  const copy = document.getElementById("copy-link")!;
+  const text = copy.querySelector("span")!;
+  const zh = document.documentElement.lang !== "en";
+  const reset = () => {text.textContent = zh?"复制链接":"Copy link";};
+  if (navigator.clipboard) {
+    reset();
+    copy.hidden = false;
+    copy.addEventListener("click",async()=>{
+      try {
+        await navigator.clipboard.writeText(location.href);
+        text.textContent = zh?"已复制":"Copied";
+      } catch { text.textContent = zh?"请复制地址栏链接":"Copy the address bar URL"; }
+      setTimeout(reset,2200);
+    });
+  }
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>(".contents nav a"));
+  const headings = links.map(link=>document.getElementById(link.hash.slice(1))!);
+  function markSection(){
+    let active=-1;
+    for (let i=0;i<headings.length;i++) {
+      if (headings[i].getBoundingClientRect().top > innerHeight*.28) break;
+      active=i;
+    }
+    if (scrollY>0 && scrollY+innerHeight>=document.documentElement.scrollHeight-2) active=headings.length-1;
+    links.forEach((a,i)=>{
+      if(i===active) a.setAttribute("aria-current","location");
+      else a.removeAttribute("aria-current");
+    });
+  }
+  document.addEventListener("scroll",markSection,{passive:true});
+  document.getElementById("bilingual")?.addEventListener("change",markSection);
+  markSection();
+</script>

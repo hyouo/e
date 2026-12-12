@@ -1,0 +1,9 @@
+.atlas {
+  display: grid;
+  height: calc(100dvh - var(--head));
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+@media (min-width:861px) {
+  .atlas.showing { grid-template-columns: minmax(0,1fr) clamp(364px,30vw,512px); }
+}

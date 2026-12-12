@@ -1,0 +1,40 @@
+---
+import type { GraphNode } from "@e/schema";
+import { catalog } from "../../lib/catalog";
+import { regionLabel } from "../../lib/reading";
+import { disciplineFor } from "../../lib/disciplines";
+import { certaintyLabels, dateLabel, statusLabels } from "../../lib/text";
+import Article from "../../components/Article.astro";
+import References from "../../components/References.astro";
+import Connection from "../../components/Connection.astro";
+
+export function getStaticPaths() {
+  return catalog.nodes.map(node => ({ params: { id: node.id }, props: { node } }));
+}
+interface Props { node: GraphNode; }
+const { node } = Astro.props;
+const edges = catalog.edges.filter(e => e.from === node.id || e.to === node.id);
+---
+<Article kind="node" id={node.id} title={node.title} body={node.body} summary={node.summary} connected={edges.length>0}>
+    <div slot="category">{(["zh","en"] as const).map(lang => <span class={lang}>
+      {node.field.map(f => disciplineFor(f)![lang]).join(" · ")}　/　{dateLabel(node.period,lang)}
+    </span>)}</div>
+    <Fragment slot="metadata">
+    {(["zh","en"] as const).map(lang => <div class:list={["meta",lang]}>
+      <span>{statusLabels[node.status.content][lang]}</span>
+      <span>{lang === "zh" ? "年代置信度" : "Dating"} · {certaintyLabels[node.certainty.chronology][lang]}</span>
+      <span>{lang === "zh" ? "解释置信度" : "Interpretation"} · {certaintyLabels[node.certainty.interpretation][lang]}</span>
+      {node.region.length>0 && <span>{node.region.map(id=>regionLabel(id, lang)).join(" · ")}</span>}
+    </div>)}
+    </Fragment>
+    {node.people.length > 0 && <div slot="preface" class="people-list">{node.people.map(p =>
+      <a href={"/people/?q=" + encodeURIComponent(p.en)}>{p.zh} · {p.en} ↗</a>)}</div>}
+    {edges.length > 0 && <section><h2 id="links"><span class="zh">相关问题与方法</span><span class="en">Connections</span></h2>
+      {edges.map(edge => <Connection edge={edge}/>)}
+    </section>}
+    <References refs={node.source_refs}/>
+    <div class="index-terms">
+      <span class="zh">索引词</span><span class="en">Index terms</span>
+      {node.type.map(tag=><a href={"/search/?part=nodes&q="+encodeURIComponent(tag)}>{tag.replaceAll("_"," ")}</a>)}
+    </div>
+</Article>

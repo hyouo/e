@@ -1,0 +1,22 @@
+---
+import type { SourceRef } from "@e/schema";
+import { sources } from "../lib/catalog";
+import { sourceLabels, statusLabels } from "../lib/text";
+interface Props { refs: SourceRef[]; }
+const { refs } = Astro.props;
+---
+<h2 id="references"><span class="zh">引文与出处</span><span class="en">References</span></h2>
+<ol class="refs">
+  {refs.map(ref => {
+    const s = sources.get(ref.id)!;
+    return <li>
+      {(["zh","en"] as const).map(lang =>
+        <small class={lang}>{sourceLabels[s.type][lang]} · {statusLabels[s.status][lang]}</small>)}
+      <a href={s.url}><span class="zh">{s.title.zh}</span><span class="en">{s.title.en}</span></a>
+      {ref.locator && <span>{ref.locator}</span>}
+      {ref.url && <a href={ref.url} class="external">
+        {ref.revision_id ? "Wikipedia · " + ref.revision_id + " · " + ref.accessed : "原文 / Text"} ↗
+      </a>}
+    </li>;
+  })}
+</ol>

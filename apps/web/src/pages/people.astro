@@ -1,0 +1,8 @@
+---
+import Layout from "../components/Layout.astro";
+import AtlasApp from "../components/AtlasApp";
+---
+<Layout title="人物与群体" section="people">
+  <link slot="head" rel="preload" href="/atlas.json" as="fetch" crossorigin="anonymous"/>
+  <AtlasApp page="people" client:only="react"/>
+</Layout>

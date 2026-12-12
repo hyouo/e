@@ -1,0 +1,33 @@
+---
+import type { GraphSource } from "@e/schema";
+import Article from "../../components/Article.astro";
+import Connection from "../../components/Connection.astro";
+import { catalog } from "../../lib/catalog";
+import { sourceLabels, statusLabels } from "../../lib/text";
+
+export function getStaticPaths() {
+  return catalog.sources.map(source => ({ params: { id: source.id }, props: { source } }));
+}
+interface Props { source: GraphSource; }
+const { source } = Astro.props;
+const nodes = catalog.nodes.filter(n => n.source_refs.some(r => r.id === source.id));
+const edges = catalog.edges.filter(e => e.source_refs.some(r => r.id === source.id));
+---
+<Article kind="source" id={source.id} title={source.title} body={source.body}>
+    <div slot="category">{(["zh","en"] as const).map(lang =>
+      <span class={lang}>{sourceLabels[source.type][lang]} · {statusLabels[source.status][lang]}</span>)}</div>
+    <div slot="preface" class="citation">
+    <p>{[source.citation.author, source.citation.year, source.citation.title].filter(Boolean).join(" · ")}</p>
+    {source.homepage && <a href={source.homepage}><span class="zh">原文与书目信息</span><span class="en">Source</span> ↗</a>}
+    {source.license && <p>{source.license}</p>}
+    </div>
+    <h2 id="citations"><span class="zh">引用此资料</span><span class="en">Cited by</span></h2>
+    <details open={nodes.length < 15}>
+      <summary><span class="zh">节点</span><span class="en">Nodes</span> ({nodes.length})</summary>
+      {nodes.map(n => <a href={n.url} class="connection"><span class="zh">{n.title.zh}</span><span class="en">{n.title.en}</span></a>)}
+    </details>
+    <details open={edges.length < 15}>
+      <summary><span class="zh">关系</span><span class="en">Links</span> ({edges.length})</summary>
+      {edges.map(edge => <Connection edge={edge}/>)}
+    </details>
+</Article>
